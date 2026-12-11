@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raw PHP Unit Test Report</title>
+<style>
+  :root { --pass:#1a7f37; --pass-bg:#dafbe1; --fail:#cf222e; --fail-bg:#ffebe9; --muted:#6e7781; --line:#e6e8eb; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:#1f2328; max-width: 860px; margin: 32px auto; padding: 0 16px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .9rem; }
+  .summary { display:flex; align-items:center; gap:16px; padding:16px 20px; border-radius:10px; margin-bottom:24px; }
+  .summary.pass { background: var(--pass-bg); color: var(--pass); }
+  .summary.fail { background: var(--fail-bg); color: var(--fail); }
+  .summary strong { font-size: 1.2rem; }
+  .stats { margin-left:auto; display:flex; gap:20px; font-weight:600; }
+  .bar { height:8px; background: var(--fail-bg); border-radius:4px; overflow:hidden; margin:-12px 0 24px; }
+  .bar span { display:block; height:100%; background: var(--pass); }
+  section { margin-bottom: 24px; }
+  h2 { font-size: 1.05rem; display:flex; align-items:center; gap:10px; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  .badge { font-size:.75rem; padding:2px 8px; border-radius:999px; font-weight:600; }
+  .badge.pass { background: var(--pass-bg); color: var(--pass); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail); }
+  table { border-collapse: collapse; width:100%; }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.icon { width: 28px; font-weight: 700; }
+  tr.pass td.icon { color: var(--pass); }
+  tr.fail td.icon { color: var(--fail); }
+  tr.fail { background: #fff8f7; }
+  td.ms { width: 90px; text-align:right; color: var(--muted); font-size:.85rem; font-variant-numeric: tabular-nums; }
+  .msg { color: var(--fail); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; margin-top: 4px; }
+  .where { color: var(--muted); margin-left: 10px; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+  <h1>Raw PHP Unit Test Report</h1>
+  <p class="sub">Shopping Cart app · tested with plain PHP (no PHPUnit)</p>
+
+  <div class="summary pass">
+    <strong>All tests passed</strong>
+    <div class="stats"><span>23 tests</span><span>✔ 23</span><span>✘ 0</span></div>
+  </div>
+  <div class="bar"><span style="width: 100%"></span></div>
+
+  <section><h2>Cart <span class="badge pass">9 passed</span></h2><table><tr class="pass"><td class="icon">✔</td><td>new cart is empty</td><td class="ms">0.18 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>adding a product increases item count</td><td class="ms">0.03 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>adding same product twice merges quantity</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>removing a product</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>quantity must be positive</td><td class="ms">0.02 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>subtotal sums price times quantity</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>grand total applies discount then VAT</td><td class="ms">0.01 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>invalid discount code is rejected immediately</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>uses the discount policy (hand-written fake)</td><td class="ms">0.00 ms</td></tr></table></section><section><h2>DiscountCalculator <span class="badge pass">10 passed</span></h2><table><tr class="pass"><td class="icon">✔</td><td>applies discount: no code</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: empty code</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: SAVE10 takes 10% off</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: codes are case-insensitive</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: FLAT100 takes 100.00 off</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: FLAT100 never goes below zero</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: VIP20 at threshold</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>applies discount: VIP20 below threshold</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>unknown code throws exception</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>negative subtotal throws exception</td><td class="ms">0.00 ms</td></tr></table></section><section><h2>Product <span class="badge pass">4 passed</span></h2><table><tr class="pass"><td class="icon">✔</td><td>stores sku, name and price</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>rejects an empty sku</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>rejects a negative price</td><td class="ms">0.00 ms</td></tr><tr class="pass"><td class="icon">✔</td><td>allows a free product (price 0)</td><td class="ms">0.00 ms</td></tr></table></section>
+
+  <footer>Generated by run-tests.php on 2026-12-07 08:50:58 · PHP 8.3.6 · 0.5 ms</footer>
+</body>
+</html>
