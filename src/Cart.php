@@ -18,7 +18,7 @@ final class Cart
 
     public function __construct(
         private readonly DiscountPolicy $discounts = new DiscountCalculator(),
-        private readonly float $vatRate = 0.07, // Thailand VAT 7%
+        private readonly float $vatRate = 0.07, // VAT 7%
     ) {
     }
 

@@ -10,8 +10,8 @@ use App\Product;
 $money = static fn (int $minor): string => number_format($minor / 100, 2) . ' KHR';
 
 $cart = new Cart();
-$cart->add(new Product('TSHIRT', 'T-Shirt', 35_000), 2);   // 350.00 x 2
-$cart->add(new Product('MUG', 'Coffee Mug', 19_900));      // 199.00 x 1
+$cart->add(new Product('TSHIRT', 'T-Shirt', 350_0000), 2);   // 35000 x 2
+$cart->add(new Product('MUG', 'Coffee Mug', 200_0000));      // 20000 x 1
 $cart->applyDiscount('SAVE10');
 
 ?>
