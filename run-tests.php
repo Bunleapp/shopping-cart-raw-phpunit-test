@@ -25,35 +25,38 @@ $started = microtime(true);
 $files = glob(__DIR__ . '/tests/*Test.php') ?: [];
 sort($files);
 
+
 foreach ($files as $file) {
     if ($filter !== '' && stripos(basename($file), $filter) === false) {
         continue;
     }
     // Include inside a function so each test file has its own variable scope.
-    (static function (string $__file): void { require $__file; })($file);
+    (static function (string $__file): void {
+        require $__file;
+    })($file);
 }
 
 $totalMs = (microtime(true) - $started) * 1000;
-$passed  = count(array_filter($results, fn (array $r): bool => $r['passed']));
+$passed  = count(array_filter($results, fn(array $result): bool => $result['passed']));
 $failed  = count($results) - $passed;
 
 // 2. Terminal output -------------------------------------------------------------
 $useColor = stream_isatty(STDOUT);
-$paint = fn (string $text, string $code): string => $useColor ? "\033[{$code}m{$text}\033[0m" : $text;
+$paint = fn(string $text, string $code): string => $useColor ? "\033[{$code}m{$text}\033[0m" : $text;
 
 echo "Raw PHP Unit Tests (PHP " . PHP_VERSION . ")\n\n";
 
 $currentGroup = null;
-foreach ($results as $r) {
-    if ($r['group'] !== $currentGroup) {
-        $currentGroup = $r['group'];
+foreach ($results as $result) {
+    if ($result['group'] !== $currentGroup) {
+        $currentGroup = $result['group'];
         echo $currentGroup . "\n";
     }
-    if ($r['passed']) {
-        echo '  ' . $paint('✔', '32') . ' ' . $r['name'] . "\n";
+    if ($result['passed']) {
+        echo '  ' . $paint('✔', '32') . ' ' . $result['name'] . "\n";
     } else {
-        echo '  ' . $paint('✘', '31') . ' ' . $r['name'] . "\n";
-        echo '      ' . $paint('→ ' . $r['message'], '31') . "  ({$r['where']})\n";
+        echo '  ' . $paint('✘', '31') . ' ' . $result['name'] . "\n";
+        echo '      ' . $paint('→ ' . $result['message'], '31') . "  ({$result['where']})\n";
     }
 }
 
@@ -61,28 +64,28 @@ $summary = sprintf('%d tests, %d passed, %d failed (%.1f ms)', count($results), 
 echo "\n" . ($failed === 0 ? $paint("OK – $summary", '32') : $paint("FAILURES! – $summary", '31')) . "\n";
 
 // 3. HTML report -----------------------------------------------------------------
-$h = fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+$h = fn(string $s): string => htmlspecialchars($s);
 
 $groups = [];
-foreach ($results as $r) {
-    $groups[$r['group']][] = $r;
+foreach ($results as $result) {
+    $groups[$result['group']][] = $result;
 }
 
 $sections = '';
 foreach ($groups as $group => $rows) {
-    $groupFailed = count(array_filter($rows, fn (array $r): bool => !$r['passed']));
+    $groupFailed = count(array_filter($rows, fn(array $result): bool => !$result['passed']));
     $badge = $groupFailed === 0
         ? '<span class="badge pass">' . count($rows) . ' passed</span>'
         : '<span class="badge fail">' . $groupFailed . ' failed</span>';
 
     $items = '';
-    foreach ($rows as $r) {
-        $items .= '<tr class="' . ($r['passed'] ? 'pass' : 'fail') . '">'
-            . '<td class="icon">' . ($r['passed'] ? '✔' : '✘') . '</td>'
-            . '<td>' . $h($r['name'])
-            . ($r['passed'] ? '' : '<div class="msg">' . $h($r['message']) . '<span class="where">' . $h($r['where']) . '</span></div>')
+    foreach ($rows as $result) {
+        $items .= '<tr class="' . ($result['passed'] ? 'pass' : 'fail') . '">'
+            . '<td class="icon">' . ($result['passed'] ? '✔' : '✘') . '</td>'
+            . '<td>' . $h($result['name'])
+            . ($result['passed'] ? '' : '<div class="msg">' . $h($result['message']) . '<span class="where">' . $h($result['where']) . '</span></div>')
             . '</td>'
-            . '<td class="ms">' . number_format($r['ms'], 2) . ' ms</td></tr>';
+            . '<td class="ms">' . number_format($result['ms'], 2) . ' ms</td></tr>';
     }
 
     $sections .= "<section><h2>{$h($group)} {$badge}</h2><table>{$items}</table></section>";
@@ -134,7 +137,7 @@ $html = <<<HTML
 </head>
 <body>
   <h1>Raw PHP Unit Test Report</h1>
-  <p class="sub">Shopping Cart app · tested with plain PHP (no PHPUnit)</p>
+  <p class="sub">Shopping Cart app</p>
 
   <div class="summary {$status}">
     <strong>{$title}</strong>

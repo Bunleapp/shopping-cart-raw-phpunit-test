@@ -17,20 +17,25 @@ $cases = [
     'VIP20 below threshold'         => [99_999, 'VIP20', 99_999],
 ];
 
+// Test 1
+
 foreach ($cases as $label => [$subtotal, $code, $expected]) {
     test('DiscountCalculator', "applies discount: $label", function () use ($subtotal, $code, $expected) {
         assertSame($expected, (new DiscountCalculator())->apply($subtotal, $code));
     });
 }
 
+// Test 2
 test('DiscountCalculator', 'unknown code throws exception', function () {
     assertThrows(
         InvalidArgumentException::class,
-        fn () => (new DiscountCalculator())->apply(10_000, 'FREE'),
+        fn() => (new DiscountCalculator())->apply(10_000, 'FREE'),
         'Unknown discount code: FREE'
     );
 });
 
+// Test 3
+
 test('DiscountCalculator', 'negative subtotal throws exception', function () {
-    assertThrows(InvalidArgumentException::class, fn () => (new DiscountCalculator())->apply(-1, null));
+    assertThrows(InvalidArgumentException::class, fn() => (new DiscountCalculator())->apply(-1, null));
 });

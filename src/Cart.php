@@ -18,9 +18,8 @@ final class Cart
 
     public function __construct(
         private readonly DiscountPolicy $discounts = new DiscountCalculator(),
-        private readonly float $vatRate = 0.07, // Thailand VAT 7%
-    ) {
-    }
+        private readonly float $vatRate = 0.07, 
+    ) {}
 
     public function add(Product $product, int $qty = 1): void
     {
@@ -28,22 +27,22 @@ final class Cart
             throw new InvalidArgumentException('Quantity must be at least 1.');
         }
 
-        if (isset($this->items[$product->sku])) {
-            $this->items[$product->sku]['qty'] += $qty;
+        if (isset($this->items[$product->stock])) {
+            $this->items[$product->stock]['qty'] += $qty;
             return;
         }
 
-        $this->items[$product->sku] = ['product' => $product, 'qty' => $qty];
+        $this->items[$product->stock] = ['product' => $product, 'qty' => $qty];
     }
 
-    public function remove(string $sku): void
+    public function remove(string $stock): void
     {
-        unset($this->items[$sku]);
+        unset($this->items[$stock]);
     }
 
-    public function quantityOf(string $sku): int
+    public function quantityOf(string $stock): int
     {
-        return $this->items[$sku]['qty'] ?? 0;
+        return $this->items[$stock]['qty'] ?? 0;
     }
 
     public function itemCount(): int

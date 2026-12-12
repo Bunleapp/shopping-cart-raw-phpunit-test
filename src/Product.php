@@ -14,12 +14,12 @@ use InvalidArgumentException;
 final class Product
 {
     public function __construct(
-        public readonly string $sku,
+        public readonly string $stock,
         public readonly string $name,
         public readonly int $price,
     ) {
-        if (trim($sku) === '') {
-            throw new InvalidArgumentException('SKU must not be empty.');
+        if (trim($stock) === '') {
+            throw new InvalidArgumentException('Stock must not be empty.');
         }
 
         if ($price < 0) {
